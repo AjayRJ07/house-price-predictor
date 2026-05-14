@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>California House Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🏠 HouseVal</div>
+      <p class="tagline">California Housing Price Predictor — ML Powered</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Form Card -->
+      <section class="card form-card">
+        <h2 class="card-title">Property Details</h2>
+        <p class="card-subtitle">Fill in the details below to get an estimated house value.</p>
+
+        <form id="predict-form">
+
+          <div class="form-grid">
+
+            <!-- Location -->
+            <div class="form-group">
+              <label for="longitude">Longitude</label>
+              <input type="number" id="longitude" name="longitude"
+                     value="-119.0" step="0.01" min="-124.35" max="-114.31" required>
+              <span class="hint">e.g. -119.0 (California range)</span>
+            </div>
+
+            <div class="form-group">
+              <label for="latitude">Latitude</label>
+              <input type="number" id="latitude" name="latitude"
+                     value="35.0" step="0.01" min="32.54" max="41.95" required>
+              <span class="hint">e.g. 35.0 (California range)</span>
+            </div>
+
+            <!-- Property -->
+            <div class="form-group">
+              <label for="housing_median_age">Housing Median Age (years)</label>
+              <input type="number" id="housing_median_age" name="housing_median_age"
+                     value="20" min="1" max="52" required>
+            </div>
+
+            <div class="form-group">
+              <label for="median_income">Median Income (×$10,000)</label>
+              <input type="number" id="median_income" name="median_income"
+                     value="3.5" step="0.1" min="0.5" max="15.0" required>
+              <span class="hint">e.g. 3.5 = $35,000/yr</span>
+            </div>
+
+            <!-- Rooms -->
+            <div class="form-group">
+              <label for="total_rooms">Total Rooms</label>
+              <input type="number" id="total_rooms" name="total_rooms"
+                     value="2000" min="2" max="39320" required>
+            </div>
+
+            <div class="form-group">
+              <label for="total_bedrooms">Total Bedrooms</label>
+              <input type="number" id="total_bedrooms" name="total_bedrooms"
+                     value="400" min="1" max="6445" required>
+            </div>
+
+            <!-- Population -->
+            <div class="form-group">
+              <label for="population">Population</label>
+              <input type="number" id="population" name="population"
+                     value="1200" min="3" max="35682" required>
+            </div>
+
+            <div class="form-group">
+              <label for="households">Households</label>
+              <input type="number" id="households" name="households"
+                     value="400" min="1" max="6082" required>
+            </div>
+
+            <!-- Ocean Proximity — full width -->
+            <div class="form-group full-width">
+              <label for="ocean_proximity">Ocean Proximity</label>
+              <select id="ocean_proximity" name="ocean_proximity" required>
+                <option value="<1H OCEAN">&lt;1H Ocean</option>
+                <option value="INLAND">Inland</option>
+                <option value="NEAR BAY">Near Bay</option>
+                <option value="NEAR OCEAN">Near Ocean</option>
+                <option value="ISLAND">Island</option>
+              </select>
+            </div>
+
+          </div><!-- /form-grid -->
+
+          <button type="submit" id="predict-btn">
+            <span id="btn-text">Predict House Value</span>
+            <span id="btn-loader" class="hidden">Calculating…</span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card result-card" id="result-card">
+        <div class="result-icon">🏡</div>
+        <p class="result-label">Estimated Median House Value</p>
+        <div class="result-value" id="result-value">—</div>
+        <p class="result-note">±10% estimated margin · Based on California Housing Dataset</p>
+
+        <div class="derived-grid" id="derived-grid"></div>
+      </section>
+
+      <!-- Error Card -->
+      <section class="card error-card hidden" id="error-card">
+        <p>⚠️ <span id="error-msg"></span></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with Flask · Scikit-learn · California Housing Dataset &nbsp;|&nbsp;
+      <a href="https://github.com/AjayRJ07/california-house-price-predictor" target="_blank">GitHub ↗</a>
+    </p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

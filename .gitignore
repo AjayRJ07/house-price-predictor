@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+
+# Data & Models (large files)
+data/*.csv
+models/*.pkl
+
+# Keep folders tracked
+!data/.gitkeep
+!models/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
